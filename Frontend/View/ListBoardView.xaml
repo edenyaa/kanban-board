@@ -1,0 +1,66 @@
+﻿<Window x:Class="Frontend.View.ListBoardView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:viewmodel="clr-namespace:Frontend.ViewModel"  d:DataContext="{d:DesignInstance Type=viewmodel:ListBoardViewModel}"
+
+
+
+
+        mc:Ignorable="d"
+       
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Title="Board List" Height="500" Width="900" x:ClassModifier="internal">
+
+    <Grid>
+        <!-- Main Grid -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Background="{DynamicResource MaterialDesignPaper}" Margin="0,10,0,0">
+            <Label Content="{Binding Path=Email, Mode=OneWay}" FontSize="20" Foreground="Navy" VerticalAlignment="Center" Margin="10"/>
+        </StackPanel>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="26*"/>
+                <RowDefinition Height="225*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title and Instructions -->
+            <TextBlock Text="Boards List" FontSize="36" FontWeight="Bold" HorizontalAlignment="Left" Foreground="Green" Margin="3,-54,0,94"/>
+
+            <TextBlock Text=" choose a board:" Grid.Row="0" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Left" Margin="87,17,0,3"/>
+
+            <!-- ListBox for Boards -->
+            <ListBox x:Name="MyListBox" Grid.Row="2" FontSize="20" Margin="20,20,20,20" SelectionChanged="ListBox_SelectionChanged" ItemsSource="{Binding Boards}" Grid.RowSpan="2">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Path=Name, Mode=OneWay}" Margin="10"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- Footer Section with Logout Button -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10">
+
+            <Button x:Name="Create" Click="Create_OnClick" Content="Create" Width="100" Height="45"  Margin="10" Background="Red" Foreground="White" />
+            <Button x:Name="Delete" Click="Delete_OnClickClick" Content="Delete" Width="100" Height="45"  Margin="10" Background="Red" Foreground="White" />
+           
+            <Button Content="Log Out" Click="Logout_Click" FontSize="16" Width="100" Margin="10" Background="Red" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</Window>

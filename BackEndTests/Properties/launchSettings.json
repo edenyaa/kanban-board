@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "BackEndTests": {
+      "commandName": "Project",
+      "workingDirectory": "C:\\Users\\user\\source\\repos\\kanbanFinal\\BackEndTests\\bin\\Debug\\net6.0",
+      "sqlDebugging": true
+    }
+  }
+}
